@@ -1,0 +1,132 @@
+<Window x:Class="PolarFocus.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Настройки · ASTAHOV FOCUS" Icon="Assets/PolarFocus.ico" Width="460" SizeToContent="Height"
+    MaxHeight="{Binding Source={x:Static SystemParameters.WorkArea}, Path=Height}"
+    WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False"
+    Background="{StaticResource Canvas}" Foreground="{StaticResource Ink}" FontFamily="Segoe UI"
+    UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" Language="ru-RU">
+    <Window.Resources>
+        <Style x:Key="SettingCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="13"/>
+        </Style>
+        <Style x:Key="MinutesInput" TargetType="TextBox">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Padding" Value="4,2"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="{StaticResource Canvas}"/>
+            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="MaxLength" Value="3"/>
+            <Setter Property="AutomationProperties.HelpText" Value="От 1 до 180 минут"/>
+        </Style>
+        <Style x:Key="SettingsSection" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+        <Style x:Key="SettingSwitch" TargetType="ToggleButton" BasedOn="{StaticResource ButtonBase}">
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Rail" CornerRadius="14" Background="#627492" Padding="4">
+                            <Ellipse x:Name="Knob" Width="20" Height="20" HorizontalAlignment="Left" Fill="White"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Rail" Property="Background" Value="{StaticResource Blue}"/>
+                                <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Rail" Property="Opacity" Value="0.84"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Border BorderBrush="{StaticResource Line}" BorderThickness="1" Padding="24">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="Настройки" FontSize="26" FontWeight="Bold" Margin="0,0,0,18"/>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False">
+                <StackPanel>
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" Text="В минутах" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,2,0,0"/>
+                        <TextBlock Text="Длительность" Style="{StaticResource SettingsSection}"/>
+                    </DockPanel>
+                    <Border Style="{StaticResource SettingCard}">
+                        <StackPanel>
+                            <TextBlock Text="Быстрый выбор фокуса" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                            <UniformGrid Columns="4" Margin="-3,0">
+                                <TextBox x:Name="PresetInput1" Style="{StaticResource MinutesInput}" Margin="3,0" AutomationProperties.Name="Первая длительность фокуса"/>
+                                <TextBox x:Name="PresetInput2" Style="{StaticResource MinutesInput}" Margin="3,0" AutomationProperties.Name="Вторая длительность фокуса"/>
+                                <TextBox x:Name="PresetInput3" Style="{StaticResource MinutesInput}" Margin="3,0" AutomationProperties.Name="Третья длительность фокуса"/>
+                                <TextBox x:Name="PresetInput4" Style="{StaticResource MinutesInput}" Margin="3,0" AutomationProperties.Name="Четвёртая длительность фокуса"/>
+                            </UniformGrid>
+                            <Border Height="1" Background="{StaticResource Line}" Margin="0,11"/>
+                            <DockPanel>
+                                <TextBox x:Name="BreakInput" DockPanel.Dock="Right" Style="{StaticResource MinutesInput}"
+                                         Width="70" AutomationProperties.LabeledBy="{Binding ElementName=BreakLabel}"/>
+                                <TextBlock x:Name="BreakLabel" Text="Перерыв" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock x:Name="DurationError" Foreground="{StaticResource Error}" FontSize="12"
+                               Margin="1,4,0,0" TextWrapping="Wrap" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite"/>
+                    <TextBlock Text="Уведомления и окно" Style="{StaticResource SettingsSection}" Margin="0,14,0,8"/>
+                    <Border Style="{StaticResource SettingCard}">
+                        <StackPanel>
+                            <DockPanel>
+                                <ToggleButton x:Name="PinSwitch" DockPanel.Dock="Right" Style="{StaticResource SettingSwitch}"
+                                              AutomationProperties.LabeledBy="{Binding ElementName=PinLabel}"/>
+                                <TextBlock x:Name="PinLabel" Text="Поверх всех окон" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <Border Height="1" Background="{StaticResource Line}" Margin="0,9"/>
+                            <DockPanel>
+                                <ToggleButton x:Name="SoundSwitch" DockPanel.Dock="Right" Style="{StaticResource SettingSwitch}"
+                                              AutomationProperties.LabeledBy="{Binding ElementName=SoundLabel}"/>
+                                <StackPanel>
+                                    <TextBlock x:Name="SoundLabel" Text="Звук завершения" FontSize="14" FontWeight="SemiBold"/>
+                                    <Button Content="Прослушать сигнал" Style="{StaticResource Quiet}" Foreground="{StaticResource Blue}"
+                                            HorizontalAlignment="Left" Height="24" Padding="1,0,8,0" Click="PreviewSound"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <Border Height="1" Background="{StaticResource Line}" Margin="0,9"/>
+                            <DockPanel>
+                                <ToggleButton x:Name="CompletionSwitch" DockPanel.Dock="Right" Style="{StaticResource SettingSwitch}"
+                                              AutomationProperties.LabeledBy="{Binding ElementName=CompletionLabel}"/>
+                                <StackPanel>
+                                    <TextBlock x:Name="CompletionLabel" Text="Окно завершения" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Показывать даже после сворачивания" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <Border Height="1" Background="{StaticResource Line}" Margin="0,9"/>
+                            <CheckBox x:Name="StartupCheckBox" Content="Запускать при входе в Windows"
+                                      FontSize="14" FontWeight="SemiBold" MinHeight="28" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+            <UniformGrid Grid.Row="2" Columns="2" Margin="0,18,0,0">
+                <Button Content="Отмена" Height="44" FontSize="15" IsCancel="True" Margin="0,0,5,0"/>
+                <Button x:Name="SaveButton" Content="Сохранить" Height="44" FontSize="15" Style="{StaticResource Primary}" IsDefault="True"
+                        Margin="5,0,0,0" Click="Confirm"/>
+            </UniformGrid>
+        </Grid>
+    </Border>
+</Window>

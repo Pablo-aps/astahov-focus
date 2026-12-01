@@ -1,0 +1,24 @@
+<Window x:Class="PolarFocus.CompletionWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Фокус завершён · ASTAHOV FOCUS" Icon="Assets/PolarFocus.ico" Width="390" SizeToContent="Height"
+    WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
+    Background="{StaticResource Canvas}" Foreground="{StaticResource Ink}" FontFamily="Segoe UI"
+    UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" Language="ru-RU">
+    <Border BorderBrush="{StaticResource Line}" BorderThickness="1" Padding="24">
+        <StackPanel>
+            <Border Height="116" CornerRadius="16" Background="{StaticResource Hero}">
+                <Grid>
+                    <Ellipse Height="66" Width="66" Fill="#3AFFFFFF" Stroke="#5BFFFFFF" StrokeThickness="1"/>
+                    <Path Data="{StaticResource Check}" Width="29" Height="23" Stretch="Uniform"
+                          Stroke="White" StrokeThickness="3" StrokeLineJoin="Round"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                </Grid>
+            </Border>
+            <TextBlock x:Name="Heading" Text="Фокус завершён" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,16,0,0"/>
+            <TextBlock x:Name="Summary" Foreground="{StaticResource Muted}" FontSize="15" HorizontalAlignment="Center" Margin="0,5,0,19"/>
+            <Button Content="Готово" Height="46" FontSize="16" Style="{StaticResource Primary}" IsDefault="True" IsCancel="True" Click="Dismiss"/>
+            <Button x:Name="BreakAction" Height="44" FontSize="15" Margin="0,8,0,0" Click="StartBreak"/>
+        </StackPanel>
+    </Border>
+</Window>

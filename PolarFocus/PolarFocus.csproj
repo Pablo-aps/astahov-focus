@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>Assets\PolarFocus.ico</ApplicationIcon>
+    <AssemblyTitle>ASTAHOV FOCUS</AssemblyTitle>
+    <AssemblyName>AstahovFocus</AssemblyName>
+    <Product>ASTAHOV FOCUS</Product>
+    <Version>1.1.3</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\PolarFocus.ico;Assets\Mark.png;Assets\Chime.wav" />
+  </ItemGroup>
+</Project>
